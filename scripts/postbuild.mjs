@@ -9,7 +9,8 @@
  *
  *   - 404.html      the same app shell, so unknown URLs show the "not found" page
  *   - notes/<slug>/index.html   one page per study note in src/content/notes/
- *   - sitemap.xml   every route in src/content/pages.json, plus each note
+ *   - projects/<slug>/index.html   one page per case study in src/content/case-studies/
+ *   - sitemap.xml   every route in src/content/pages.json, plus each note and case study
  *
  * and adds a strict Content-Security-Policy <meta> tag to every page. GitHub
  * Pages cannot send HTTP security headers, so the meta tag is the available
@@ -46,6 +47,20 @@ for (const file of (await readdir(notesDir).catch(() => [])).filter((name) => na
   notePages.push({
     path: `/notes/${slug}`,
     title: `${title} — Notes — ${site.name}`,
+    description: field('summary') ?? '',
+  });
+}
+
+// Case studies: same header format as notes (title, summary), shown at /projects/<slug>.
+const studiesDir = path.join(root, 'src/content/case-studies');
+for (const file of (await readdir(studiesDir).catch(() => [])).filter((name) => name.endsWith('.md')).sort()) {
+  const source = await readFile(path.join(studiesDir, file), 'utf8');
+  const header = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)?.[1] ?? '';
+  const field = (name) => new RegExp(`^${name}:\\s*(.*)$`, 'm').exec(header)?.[1].trim();
+  const slug = file.replace(/\.md$/, '');
+  notePages.push({
+    path: `/projects/${slug}`,
+    title: `${field('title') ?? slug} — Projects — ${site.name}`,
     description: field('summary') ?? '',
   });
 }

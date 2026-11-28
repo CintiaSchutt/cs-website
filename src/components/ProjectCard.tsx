@@ -1,4 +1,5 @@
 import type { Project } from '../content/types';
+import { Link } from '../router';
 import { ExternalLink } from './ExternalLink';
 import { StatusBadge } from './StatusBadge';
 
@@ -15,6 +16,18 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <h3 id={headingId}>{project.title}</h3>
       <p className="project__summary">{project.summary}</p>
+
+      {project.image ? (
+        <img
+          className="project__image"
+          src={project.image.src}
+          alt={project.image.alt}
+          width={project.image.width}
+          height={project.image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : null}
 
       <dl className="project__facts">
         <div>
@@ -47,9 +60,16 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       </dl>
 
-      {project.links?.length ? (
+      {project.caseStudy || project.links?.length ? (
         <ul className="project__links">
-          {project.links.map((link) => (
+          {project.caseStudy ? (
+            <li>
+              <Link to={`/projects/${project.caseStudy}`}>
+                Read the case study<span className="visually-hidden">: {project.title}</span>
+              </Link>
+            </li>
+          ) : null}
+          {project.links?.map((link) => (
             <li key={link.href}>
               <ExternalLink href={link.href}>{link.label}</ExternalLink>
             </li>
