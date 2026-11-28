@@ -38,7 +38,7 @@ const files = import.meta.glob('./notes/*.md', { query: '?raw', import: 'default
   string
 >;
 
-function parseFrontMatter(source: string): { data: Record<string, string>; body: string } {
+export function parseFrontMatter(source: string): { data: Record<string, string>; body: string } {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(source);
   if (!match) return { data: {}, body: source };
   const data: Record<string, string> = {};
@@ -92,7 +92,8 @@ function renderFlashcards(cards: Flashcard[], inline: (source: string) => string
   );
 }
 
-function render(body: string): string {
+/** Markdown to HTML with the site's rules (headings from h2 with ids, external links in a new tab). Also used by case studies. */
+export function render(body: string): string {
   const used = new Set<string>();
   const marked = new Marked({
     renderer: {

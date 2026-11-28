@@ -3,6 +3,42 @@ import type { Project, UpcomingProject } from './types';
 /** Projects, labs and write-ups, newest first. When a project from `comingSoon` starts, move it here as a full entry. */
 export const projects: Project[] = [
   {
+    slug: 'fin-tracker',
+    title: 'Fin Tracker',
+    summary:
+      'A household budget app that only two people can reach, behind a zero trust login, with no open ports on the server.',
+    status: 'completed',
+    period: '2026',
+    goal: 'Replace our Notion budget with an app that fits how we budget, and protect it like a real system that holds sensitive data.',
+    tools: [
+      'Cloudflare Access (zero trust)',
+      'JWT verification',
+      'Cloudflare Tunnel',
+      'React',
+      'TypeScript',
+      'Node.js',
+      'SQLite',
+      'Docker',
+      'Fly.io',
+      'Claude Code',
+    ],
+    whatIDid: [
+      'Put the app behind Cloudflare Access, so only two allowed people can sign in, and gave the server no public address.',
+      'Had the app check every Cloudflare Access token itself: signature, audience, issuer, expiry and an email allowlist.',
+      'Hosted it with Docker on Fly.io in Toronto, with secrets kept out of the code and daily backups in three places.',
+      'Added credit card statement import with a preview, duplicate detection and server-side checks on every row.',
+    ],
+    whatILearned:
+      'A login in front of an app removes a lot of risk, but the app should still check who is calling. With two independent checks, one mistake is not enough to expose the data.',
+    image: {
+      src: '/projects/fin-tracker/month.webp',
+      alt: 'The Month page of Fin Tracker with made-up data: totals for income, expenses, paid and still to pay, and a list of bills.',
+      width: 1600,
+      height: 1029,
+    },
+    caseStudy: 'fin-tracker',
+  },
+  {
     slug: 'this-website',
     title: 'This website',
     summary: 'My personal site, rebuilt in React to be simple, accessible and secure.',

@@ -50,6 +50,17 @@ export interface Project {
   whatIDid: string[];
   whatILearned: string;
   links?: ExternalLinkData[];
+  /** A screenshot shown on the card. Files live in public/; width and height are the file's pixels. */
+  image?: ProjectImage;
+  /** Slug of a write-up in src/content/case-studies/<slug>.md, shown at /projects/<slug>. */
+  caseStudy?: string;
+}
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
 /** A project not started yet, listed under "Coming soon" on the Projects page. */
