@@ -5,7 +5,7 @@ summary: A private household budget app that only two people can reach. How it w
 
 - **What:** a web app for our household budget: bills, credit card statements, income and what's paid each month.
 - **Who uses it:** two people, every week.
-- **My role:** requirements, design and security decisions, setting up the identity layer (Cloudflare Zero Trust), testing. Built with an AI coding assistant.
+- **My role:** requirements, design and security decisions, setting up the identity layer (Cloudflare Zero Trust), testing.
 - **Stack:** React, TypeScript, Node.js, SQLite, Docker, Fly.io, Cloudflare Tunnel and Cloudflare Access.
 - **Status:** live since November 2026.
 
