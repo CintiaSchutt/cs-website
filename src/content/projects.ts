@@ -20,7 +20,6 @@ export const projects: Project[] = [
       'SQLite',
       'Docker',
       'Fly.io',
-      'Claude Code',
     ],
     whatIDid: [
       'Put the app behind Cloudflare Access, so only two allowed people can sign in, and gave the server no public address.',

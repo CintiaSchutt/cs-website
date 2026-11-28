@@ -53,7 +53,7 @@ The server has no public IP address and no open port. A small connector on the s
 
 ### Login at the edge
 
-Cloudflare Access sits in front of the app as an *identity-aware proxy*. Every request needs a valid session, and the policy allows exactly two people. One signs in with single sign-on through an existing account; the other gets a one-time code by email. Sessions last 24 hours. This is the zero trust idea: being able to reach the network gives you nothing, and each request has to prove who it's from.
+Cloudflare Access sits in front of the app as an *identity-aware proxy*. Every request needs a valid session, and the policy allows exactly two people. One signs in with single sign-on through an existing account; the other gets a one-time code by email. Sessions last two hours, because the data is financial. This is the zero trust idea: being able to reach the network gives you nothing, and each request has to prove who it's from.
 
 ### A second check inside the app
 
