@@ -85,12 +85,6 @@ If the settings are missing, the app refuses to start rather than run without th
 - **A separate domain and a neutral subdomain.** Certificate transparency logs make every subdomain name public, so the name says nothing about what's behind it.
 - **A small server instead of a laptop at home.** It's always on, and the laptop can be off. Because the data no longer lives on my own computer, off-host backups became a requirement, not a nice-to-have.
 
-## How I built it
-
-I built Fin Tracker with Claude Code, an AI coding assistant. I decided what the app should do and how it should be protected, chose the hosting and identity setup, configured Cloudflare Zero Trust myself, and reviewed and tested the changes.
-
-Working this way taught me to write precise requirements, to ask for evidence such as tests and logs instead of trusting output, and to keep secrets out of the conversation entirely.
-
 ## What's next
 
 - **Phishing-resistant sign-in:** require passkeys in the access policy, not only an emailed code.
