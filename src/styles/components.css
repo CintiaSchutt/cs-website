@@ -30,7 +30,7 @@
     min-height: 2.75rem;
     padding: 0.6rem 1.6rem;
     border: 1px solid var(--color-accent);
-    border-radius: 999px;
+    border-radius: var(--radius);
     font-weight: 500;
     text-decoration: none;
   }

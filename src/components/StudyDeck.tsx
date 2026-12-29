@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Flashcard } from '../content/notes';
 import { loadKnown, saveKnown } from '../lib/flashcard-progress';
+import { Link } from '../router';
 
 interface Props {
   title: string;
   cards: Flashcard[];
+  /** Where the deck's notes are, offered at the end of a round. */
+  notesPath: string;
 }
 
 function shuffled<T>(items: T[]): T[] {
@@ -17,7 +20,7 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 /** One card at a time: flip it, then mark it "Know it" or "Still learning". */
-export function StudyDeck({ title, cards }: Props) {
+export function StudyDeck({ title, cards, notesPath }: Props) {
   const [known, setKnown] = useState(loadKnown);
   // A round starts with the cards not known yet, or with the full deck when all are known.
   const [round, setRound] = useState(() => {
@@ -94,6 +97,9 @@ export function StudyDeck({ title, cards }: Props) {
           <button type="button" className="button button--secondary" onClick={() => start(cards)}>
             Study all {cards.length}
           </button>
+          <Link to={notesPath} className="arrow-link">
+            Read the notes <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
     );
@@ -102,46 +108,9 @@ export function StudyDeck({ title, cards }: Props) {
   return (
     <section className="study" aria-label={title}>
       <div className="study__bar">
-        <span>{title}</span>
         <span>
           {index + 1} of {round.length}
         </span>
-      </div>
-
-      {/* The key gives each card a fresh element, so the next answer never shows while a card turns back. */}
-      <button type="button" className="study__card" onClick={() => setFlipped(!flipped)}>
-        <span key={`${card.id}:${index}`} className="study__inner" data-flipped={flipped}>
-          <span className="study__face study__face--question" aria-hidden={flipped}>
-            <span dangerouslySetInnerHTML={{ __html: card.question }} />
-          </span>
-          <span className="study__face study__face--answer" aria-hidden={!flipped}>
-            <span dangerouslySetInnerHTML={{ __html: card.answer }} />
-          </span>
-        </span>
-      </button>
-      <p
-        className="visually-hidden"
-        aria-live="polite"
-        dangerouslySetInnerHTML={{ __html: flipped ? card.answer : card.question }}
-      />
-
-      <div className="study__actions">
-        <span className="study__count">Still learning {index - knownInRound}</span>
-        <button type="button" className="study__mark" onClick={() => mark(false)} aria-label="Still learning">
-          <span aria-hidden="true">✕</span>
-        </button>
-        <button
-          type="button"
-          className="study__mark study__mark--known"
-          onClick={() => mark(true)}
-          aria-label="Know it"
-        >
-          <span aria-hidden="true">✓</span>
-        </button>
-        <span className="study__count">Know it {knownInRound}</span>
-      </div>
-
-      <div className="study__footer">
         <button
           type="button"
           className="text-button"
@@ -152,8 +121,38 @@ export function StudyDeck({ title, cards }: Props) {
         >
           Shuffle
         </button>
-        <span className="study__keys">Space to flip, ← still learning, → know it</span>
       </div>
+
+      {/* The key gives each card a fresh element, so the next answer never shows while a card turns back. */}
+      <button type="button" className="study__card" onClick={() => setFlipped(!flipped)}>
+        <span key={`${card.id}:${index}`} className="study__inner" data-flipped={flipped}>
+          <span className="study__face study__face--question" aria-hidden={flipped}>
+            <span dangerouslySetInnerHTML={{ __html: card.question }} />
+            <span className="study__hint">Show answer</span>
+          </span>
+          <span className="study__face study__face--answer" aria-hidden={!flipped}>
+            <span dangerouslySetInnerHTML={{ __html: card.answer }} />
+            <span className="study__hint">Show question</span>
+          </span>
+        </span>
+      </button>
+      <p
+        className="visually-hidden"
+        aria-live="polite"
+        dangerouslySetInnerHTML={{ __html: flipped ? card.answer : card.question }}
+      />
+
+      <div className="study__actions">
+        <button type="button" className="study__mark" onClick={() => mark(false)}>
+          <span aria-hidden="true">✕</span>
+          Still learning
+        </button>
+        <button type="button" className="study__mark study__mark--known" onClick={() => mark(true)}>
+          <span aria-hidden="true">✓</span>
+          Know it
+        </button>
+      </div>
+      <p className="study__keys">Keyboard: Space to flip, ← or → to answer</p>
     </section>
   );
 }

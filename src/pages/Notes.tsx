@@ -1,13 +1,24 @@
-import { ButtonLink } from '../components/ButtonLink';
 import { NotesHeader } from '../components/NotesHeader';
 import { PageHeader } from '../components/PageHeader';
-import { noteForSlug, notesInArea } from '../content/notes';
+import { noteAfter, noteForSlug, notesInArea } from '../content/notes';
 import { areaPath, identityAreas, osintAreas, type RoadmapArea } from '../content/notes-roadmap';
 import { Link, NavLink } from '../router';
 import { NotFound } from './NotFound';
 
 function cardCount(area: RoadmapArea): number {
   return notesInArea(area).reduce((total, note) => total + note.cards.length, 0);
+}
+
+/** The one link from a note or an area to its flashcards. */
+function StudyLink({ deck, count }: { deck: string; count: number }) {
+  if (count === 0) return null;
+  return (
+    <p className="notes__study">
+      <Link to={`/notes/flashcards#${deck}`} className="arrow-link">
+        Study {count} flashcards <span aria-hidden="true">→</span>
+      </Link>
+    </p>
+  );
 }
 
 /** /notes: one tile per identity area. */
@@ -41,10 +52,12 @@ function TopicList({ area }: { area: RoadmapArea }) {
       {area.topics.map((topic) => {
         const note = noteForSlug(topic.slug);
         return (
-          <li key={topic.slug}>
+          <li key={topic.slug} className={note ? 'topic-list__note' : undefined}>
             {note ? (
               <>
-                <Link to={`/notes/${topic.slug}`}>{topic.title}</Link>
+                <Link to={`/notes/${topic.slug}`} className="topic-list__link">
+                  {topic.title}
+                </Link>
                 <p>{note.summary}</p>
               </>
             ) : (
@@ -61,15 +74,10 @@ function TopicList({ area }: { area: RoadmapArea }) {
 
 /** /notes/<area id>: the notes in one identity area. */
 export function NotesArea({ area }: { area: RoadmapArea }) {
-  const cards = cardCount(area);
   return (
     <div className="container page">
-      <NotesHeader title={area.name} current="identity" lede={area.description} />
-      {cards > 0 ? (
-        <p className="notes__study">
-          <ButtonLink to={`/notes/flashcards#${area.id}`}>Study {cards} flashcards</ButtonLink>
-        </p>
-      ) : null}
+      <NotesHeader title={area.name} current="identity" lede={area.description} parent={{ label: 'Notes', to: '/notes' }} />
+      <StudyLink deck={area.id} count={cardCount(area)} />
       <TopicList area={area} />
     </div>
   );
@@ -99,7 +107,7 @@ export function NotesOsint() {
   );
 }
 
-/** The other notes in the same area. On small screens it folds into a menu. */
+/** The other notes in the same area: on the left on wide screens, a menu below the note on small ones. */
 function NotesSidebar({ area }: { area: RoadmapArea }) {
   const list = (
     <nav aria-label={area.name} className="notes-nav">
@@ -127,11 +135,11 @@ function NotesSidebar({ area }: { area: RoadmapArea }) {
 export function NotePage({ slug }: { slug: string }) {
   const note = noteForSlug(slug);
   if (!note) return <NotFound />;
+  const next = noteAfter(note);
 
   return (
     <div className="container page">
       <div className="notes">
-        {note.area ? <NotesSidebar area={note.area} /> : null}
         <div className="notes__main">
           <p className="notes__breadcrumb">
             <Link to="/notes">Notes</Link>
@@ -143,21 +151,21 @@ export function NotePage({ slug }: { slug: string }) {
             ) : null}
           </p>
           <PageHeader title={note.title} lede={note.summary} />
-          {note.cards.length > 0 ? (
-            <p className="notes__study">
-              <ButtonLink to={`/notes/flashcards#${slug}`} variant="secondary">
-                Study {note.cards.length} flashcards
-              </ButtonLink>
-            </p>
-          ) : null}
+          <StudyLink deck={slug} count={note.cards.length} />
           {/* The site's own Markdown files (src/content/notes), converted to HTML in notes.ts. */}
           <article className="prose" dangerouslySetInnerHTML={{ __html: note.html }} />
-          <p className="notes__back-to-top">
+          <div className="notes__end">
+            {next ? (
+              <Link to={`/notes/${next.slug}`} className="arrow-link">
+                Next: {next.title} <span aria-hidden="true">→</span>
+              </Link>
+            ) : null}
             <button type="button" className="text-button" onClick={backToTop}>
               Back to top <span aria-hidden="true">↑</span>
             </button>
-          </p>
+          </div>
         </div>
+        {note.area ? <NotesSidebar area={note.area} /> : null}
       </div>
     </div>
   );

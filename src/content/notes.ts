@@ -15,7 +15,8 @@ import { roadmap, type RoadmapArea } from './notes-roadmap';
  * The roadmap decides each note's area and order.
  *
  * A fenced block with the language "flashcards" holds the note's cards, studied
- * at /notes/flashcards#<slug>. In the note itself it shows as a link there.
+ * at /notes/flashcards#<slug>. The block and its "## Flashcards" heading are
+ * left out of the note, which links to the deck at the top instead.
  * Cards are separated by a blank line; each has a "Q:" line and an "A:" line
  * (the answer may continue on the next lines). Inline Markdown works in both.
  */
@@ -68,6 +69,8 @@ const escapeAttribute = (value: string) =>
 
 type RendererThis = { parser: { parseInline: (tokens: Tokens.Generic[]) => string } };
 
+const FLASHCARD_SECTION = /^(?:## Flashcards\s+)?```flashcards\n[\s\S]*?^```\s*?$/gm;
+
 /** The cards in a note's "flashcards" blocks. */
 function flashcardsIn(slug: string, body: string): Flashcard[] {
   const marked = new Marked();
@@ -86,14 +89,10 @@ function flashcardsIn(slug: string, body: string): Flashcard[] {
 }
 
 /** Markdown to HTML with the site's rules (headings from h2 with ids, external links in a new tab). Also used by case studies. */
-export function render(body: string, slug = ''): string {
+export function render(body: string): string {
   const used = new Set<string>();
   const marked = new Marked({
     renderer: {
-      code({ lang }: Tokens.Code) {
-        if (lang !== 'flashcards') return false;
-        return `<p><a class="button button--secondary" href="/notes/flashcards#${slug}">Study the flashcards</a></p>\n`;
-      },
       // External links open in a new tab, like components/ExternalLink.tsx.
       // Links between notes (/notes/...) keep marked's default output.
       link(this: RendererThis, { href, title, tokens }: Tokens.Link) {
@@ -127,7 +126,7 @@ const notesBySlug = new Map<string, Note>(
       title: data.title ?? slug,
       area: areaForSlug.get(slug),
       summary: data.summary ?? '',
-      html: render(body, slug),
+      html: render(body.replace(FLASHCARD_SECTION, '')),
       cards: flashcardsIn(slug, body),
     };
     return [slug, note];
@@ -137,6 +136,13 @@ const notesBySlug = new Map<string, Note>(
 /** An area's published notes, in roadmap order. */
 export function notesInArea(area: RoadmapArea): Note[] {
   return area.topics.map((topic) => notesBySlug.get(topic.slug)).filter((note): note is Note => !!note);
+}
+
+/** The note after this one, in roadmap order. */
+export function noteAfter(note: Note): Note | undefined {
+  const inOrder = roadmap.filter((area) => area.section === note.area?.section).flatMap(notesInArea);
+  const index = inOrder.indexOf(note);
+  return index === -1 ? undefined : inOrder[index + 1];
 }
 
 export function noteForSlug(slug: string): Note | undefined {

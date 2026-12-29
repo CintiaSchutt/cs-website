@@ -11,12 +11,21 @@ interface Props {
   title: string;
   current: (typeof tabs)[number]['id'];
   lede?: ReactNode;
+  /** The page one level up, shown as a link above the title. */
+  parent?: { label: string; to: string };
 }
 
 /** Title on the left, Identity / OSINT / Flashcards switch on the right. */
-export function NotesHeader({ title, current, lede }: Props) {
+export function NotesHeader({ title, current, lede, parent }: Props) {
   return (
     <header className="notes-header">
+      {parent ? (
+        <p className="notes__breadcrumb">
+          <Link to={parent.to}>
+            <span aria-hidden="true">←</span> {parent.label}
+          </Link>
+        </p>
+      ) : null}
       <div className="notes-header__row">
         <h1 tabIndex={-1}>{title}</h1>
         <nav aria-label="Notes sections" className="notes-tabs">
