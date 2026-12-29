@@ -111,6 +111,25 @@
     margin-bottom: var(--space-3);
   }
 
+  /* On wide screens the study link sits on the description's line, at the right. */
+  @media (min-width: 60rem) {
+    .notes-area__intro {
+      position: relative;
+    }
+
+    .notes-area__intro .notes__study {
+      position: absolute;
+      right: 0;
+      bottom: var(--space-3);
+      margin: 0;
+    }
+  }
+
+  .notes-area__next {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-rule);
+  }
+
   /* A quiet call to action: the arrow and colour do the work, not a box. */
   .arrow-link {
     display: inline-block;
@@ -224,14 +243,23 @@
     font-size: 1rem;
   }
 
-  /* Title left, summary right. The link covers the row, like a tile. */
+  /* Title, summary, arrow. The link covers the row, like a tile. */
   .topic-list__note {
     position: relative;
+    padding-right: 2.5rem;
+  }
+
+  .topic-list__arrow {
+    position: absolute;
+    top: 1.1rem;
+    right: 0;
   }
 
   .topic-list__link {
     color: var(--color-ink);
-    font-size: var(--step-0);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.2;
     text-decoration: none;
   }
 
@@ -241,10 +269,18 @@
     inset: 0;
   }
 
-  .topic-list__note:hover .topic-list__link {
+  .topic-list__note:hover :is(.topic-list__link, .topic-list__arrow) {
     color: var(--color-accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .topic-list__arrow {
+      transition: transform 0.2s;
+    }
+
+    .topic-list__note:hover .topic-list__arrow {
+      transform: translateX(0.25rem);
+    }
   }
 
   @media (min-width: 60rem) {

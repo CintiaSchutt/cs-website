@@ -59,6 +59,9 @@ function TopicList({ area }: { area: RoadmapArea }) {
                   {topic.title}
                 </Link>
                 <p>{note.summary}</p>
+                <span className="topic-list__arrow" aria-hidden="true">
+                  →
+                </span>
               </>
             ) : (
               <span className="topic-list__planned">
@@ -74,11 +77,26 @@ function TopicList({ area }: { area: RoadmapArea }) {
 
 /** /notes/<area id>: the notes in one identity area. */
 export function NotesArea({ area }: { area: RoadmapArea }) {
+  const next = identityAreas[identityAreas.indexOf(area) + 1];
   return (
     <div className="container page">
-      <NotesHeader title={area.name} current="identity" lede={area.description} parent={{ label: 'Notes', to: '/notes' }} />
-      <StudyLink deck={area.id} count={cardCount(area)} />
+      <div className="notes-area__intro">
+        <NotesHeader
+          title={area.name}
+          current="identity"
+          lede={area.description}
+          parent={{ label: 'Notes', to: '/notes' }}
+        />
+        <StudyLink deck={area.id} count={cardCount(area)} />
+      </div>
       <TopicList area={area} />
+      {next ? (
+        <p className="notes-area__next">
+          <Link to={areaPath(next)} className="arrow-link">
+            Next: {next.name} <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      ) : null}
     </div>
   );
 }
