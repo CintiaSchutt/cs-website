@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { NotesHeader } from '../components/NotesHeader';
 import { noteAfter, noteForSlug, notesInArea } from '../content/notes';
 import { areaPath, identityAreas, osintAreas, type RoadmapArea } from '../content/notes-roadmap';
@@ -8,13 +9,29 @@ function cardCount(area: RoadmapArea): number {
   return notesInArea(area).reduce((total, note) => total + note.cards.length, 0);
 }
 
-/** The one link from a note or an area to its flashcards. */
-function StudyLink({ deck, count }: { deck: string; count: number }) {
-  if (count === 0) return null;
+interface NotesEndProps {
+  next?: { label: string; to: string };
+  deck: string;
+  cardCount: number;
+  children?: ReactNode;
+}
+
+/** The end of an area or a note: what to read next, and its flashcards. */
+function NotesEnd({ next, deck, cardCount, children }: NotesEndProps) {
   return (
-    <Link to={`/notes/flashcards#${deck}`} className="arrow-link">
-      Study {count} flashcards <span aria-hidden="true">→</span>
-    </Link>
+    <div className="notes__end">
+      {next ? (
+        <Link to={next.to} className="arrow-link">
+          Next: {next.label} <span aria-hidden="true">→</span>
+        </Link>
+      ) : null}
+      {cardCount > 0 ? (
+        <Link to={`/notes/flashcards#${deck}`} className="arrow-link">
+          Study {cardCount} flashcards <span aria-hidden="true">→</span>
+        </Link>
+      ) : null}
+      {children}
+    </div>
   );
 }
 
@@ -79,19 +96,15 @@ export function NotesArea({ area }: { area: RoadmapArea }) {
     <div className="container page">
       <NotesHeader
         title={area.name}
-        current="identity"
         lede={area.description}
         parent={{ label: 'Notes', to: '/notes' }}
-        action={<StudyLink deck={area.id} count={cardCount(area)} />}
       />
       <TopicList area={area} />
-      {next ? (
-        <p className="notes-area__next">
-          <Link to={areaPath(next)} className="arrow-link">
-            Next: {next.name} <span aria-hidden="true">→</span>
-          </Link>
-        </p>
-      ) : null}
+      <NotesEnd
+        next={next && { label: next.name, to: areaPath(next) }}
+        deck={area.id}
+        cardCount={cardCount(area)}
+      />
     </div>
   );
 }
@@ -157,25 +170,21 @@ export function NotePage({ slug }: { slug: string }) {
     <div className="container page">
       <NotesHeader
         title={note.title}
-        current={note.area?.section ?? 'identity'}
-        lede={note.summary}
         parent={note.area ? { label: note.area.name, to: areaPath(note.area) } : { label: 'Notes', to: '/notes' }}
-        action={<StudyLink deck={slug} count={note.cards.length} />}
       />
       <div className="notes">
         <div className="notes__main">
           {/* The site's own Markdown files (src/content/notes), converted to HTML in notes.ts. */}
           <article className="prose" dangerouslySetInnerHTML={{ __html: note.html }} />
-          <div className="notes__end">
-            {next ? (
-              <Link to={`/notes/${next.slug}`} className="arrow-link">
-                Next: {next.title} <span aria-hidden="true">→</span>
-              </Link>
-            ) : null}
+          <NotesEnd
+            next={next && { label: next.title, to: `/notes/${next.slug}` }}
+            deck={slug}
+            cardCount={note.cards.length}
+          >
             <button type="button" className="text-button" onClick={backToTop}>
               Back to top <span aria-hidden="true">↑</span>
             </button>
-          </div>
+          </NotesEnd>
         </div>
         {note.area ? <NotesSidebar area={note.area} /> : null}
       </div>

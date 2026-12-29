@@ -9,19 +9,18 @@ const tabs = [
 
 interface Props {
   title: string;
-  current: (typeof tabs)[number]['id'];
+  /** Set on the three main pages only, which show the section switch. */
+  current?: (typeof tabs)[number]['id'];
   lede?: ReactNode;
   /** The page one level up, shown as a link above the title. */
   parent?: { label: string; to: string };
-  /** A link beside the lede, such as "Study 9 flashcards". */
-  action?: ReactNode;
 }
 
 /**
- * The same frame on every Notes page, so nothing jumps when you move between them:
- * back link, title and lede on the left, section switch and action on the right.
+ * Says where you are. The title sits at the same height on every Notes page.
+ * Main pages show the section switch; pages inside a section show a link back.
  */
-export function NotesHeader({ title, current, lede, parent, action }: Props) {
+export function NotesHeader({ title, current, lede, parent }: Props) {
   return (
     <header className="notes-header">
       {parent ? (
@@ -33,20 +32,17 @@ export function NotesHeader({ title, current, lede, parent, action }: Props) {
       ) : null}
       <div className="notes-header__row">
         <h1 tabIndex={-1}>{title}</h1>
-        <nav aria-label="Notes sections" className="notes-tabs">
-          {tabs.map((tab) => (
-            <Link key={tab.id} to={tab.to} aria-current={tab.id === current ? 'true' : undefined}>
-              {tab.label}
-            </Link>
-          ))}
-        </nav>
+        {current ? (
+          <nav aria-label="Notes sections" className="notes-tabs">
+            {tabs.map((tab) => (
+              <Link key={tab.id} to={tab.to} aria-current={tab.id === current ? 'true' : undefined}>
+                {tab.label}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
       </div>
-      {lede ? (
-        <div className="notes-header__intro">
-          <p className="lede">{lede}</p>
-          {action}
-        </div>
-      ) : null}
+      {lede ? <p className="lede">{lede}</p> : null}
     </header>
   );
 }

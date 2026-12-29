@@ -10,6 +10,8 @@ interface Deck {
   title: string;
   cards: Flashcard[];
   notesPath: string;
+  /** Where the back link goes: a note's deck returns to that note. */
+  parent: { label: string; to: string };
 }
 
 const areaDecks: Deck[] = roadmap
@@ -18,6 +20,7 @@ const areaDecks: Deck[] = roadmap
     title: area.name,
     cards: notesInArea(area).flatMap((note) => note.cards),
     notesPath: areaPath(area),
+    parent: { label: 'Flashcards', to: '/notes/flashcards' },
   }))
   .filter((deck) => deck.cards.length > 0);
 
@@ -27,7 +30,8 @@ function deckForId(id: string): Deck | undefined {
   if (areaDeck) return areaDeck;
   const note = noteForSlug(id);
   if (!note || note.cards.length === 0) return undefined;
-  return { id, title: note.title, cards: note.cards, notesPath: `/notes/${id}` };
+  const notesPath = `/notes/${id}`;
+  return { id, title: 'Flashcards', cards: note.cards, notesPath, parent: { label: note.title, to: notesPath } };
 }
 
 function progress(cards: Flashcard[], known: Set<string>): string {
@@ -42,11 +46,7 @@ export function Flashcards() {
   if (deck) {
     return (
       <div className="container page">
-        <NotesHeader
-          title={deck.title}
-          current="flashcards"
-          parent={{ label: 'Flashcards', to: '/notes/flashcards' }}
-        />
+        <NotesHeader title={deck.title} parent={deck.parent} />
         <StudyDeck key={deck.id} title={deck.title} cards={deck.cards} notesPath={deck.notesPath} />
       </div>
     );

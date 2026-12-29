@@ -16,7 +16,7 @@ import { roadmap, type RoadmapArea } from './notes-roadmap';
  *
  * A fenced block with the language "flashcards" holds the note's cards, studied
  * at /notes/flashcards#<slug>. The block and its "## Flashcards" heading are
- * left out of the note, which links to the deck at the top instead.
+ * left out of the note, which links to the deck at the end instead.
  * Cards are separated by a blank line; each has a "Q:" line and an "A:" line
  * (the answer may continue on the next lines). Inline Markdown works in both.
  */
@@ -68,6 +68,9 @@ const escapeAttribute = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 type RendererThis = { parser: { parseInline: (tokens: Tokens.Generic[]) => string } };
+
+/** Every note opens with its definition, so the page shows it as the intro, without this heading. */
+const INTRO_HEADING = /^\s*## In one sentence\s+/;
 
 const FLASHCARD_SECTION = /^(?:## Flashcards\s+)?```flashcards\n[\s\S]*?^```\s*?$/gm;
 
@@ -126,7 +129,7 @@ const notesBySlug = new Map<string, Note>(
       title: data.title ?? slug,
       area: areaForSlug.get(slug),
       summary: data.summary ?? '',
-      html: render(body.replace(FLASHCARD_SECTION, '')),
+      html: render(body.replace(INTRO_HEADING, '').replace(FLASHCARD_SECTION, '')),
       cards: flashcardsIn(slug, body),
     };
     return [slug, note];

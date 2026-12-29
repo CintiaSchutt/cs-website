@@ -82,17 +82,16 @@
     gap: var(--space-2) var(--space-3);
   }
 
-  .notes-header__intro {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-3);
+  .notes-header .lede {
     margin-top: var(--space-2);
   }
 
-  .notes-header__intro .lede {
-    flex: 0 1 var(--measure);
+  /* Main pages have no back link, so keep its space: the title never moves. */
+  .notes-header:not(:has(.notes__breadcrumb))::before {
+    content: '\a0';
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: var(--step--1);
   }
 
   .notes-tabs {
@@ -121,11 +120,6 @@
 
   .notes-header .notes__breadcrumb {
     margin-bottom: var(--space-1);
-  }
-
-  .notes-area__next {
-    padding-top: var(--space-2);
-    border-top: 1px solid var(--color-rule);
   }
 
   /* A quiet call to action: the arrow and colour do the work, not a box. */
@@ -493,6 +487,12 @@
     margin-top: 0;
   }
 
+  /* A note opens with its definition, a little larger than the text. */
+  .notes .prose > p:first-child {
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
   .prose ul,
   .prose ol {
     padding-left: 1.25rem;
@@ -533,11 +533,14 @@
     color: var(--color-ink-muted);
   }
 
-  /* "anywhere" lets long words like AADSTS7000215 break, so tables never push the page wider. */
   .prose table {
     width: 100%;
     border-collapse: collapse;
     font-size: var(--step--1);
+  }
+
+  /* Words stay whole, but long codes and links may break so tables fit on a phone. */
+  .prose table :is(code, a) {
     overflow-wrap: anywhere;
   }
 
@@ -545,12 +548,18 @@
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-3);
-    max-width: 52rem;
-    margin-top: var(--space-4);
+    gap: var(--space-1) var(--space-4);
     padding-top: var(--space-2);
     border-top: 1px solid var(--color-rule);
+  }
+
+  .notes__main .notes__end {
+    max-width: 52rem;
+    margin-top: var(--space-4);
+  }
+
+  .notes__end .text-button {
+    margin-left: auto;
   }
 
   /* Quiet text button: small and muted, only the colour changes on hover. */
@@ -575,9 +584,16 @@
     vertical-align: top;
   }
 
-  /* Columns stay wide enough for the longest word in their heading. */
-  .prose th {
-    overflow-wrap: break-word;
+  @media (max-width: 40rem) {
+    .prose :is(th, td) {
+      padding-inline: 0 0.6rem;
+    }
+
+    /* Four columns only fit if long words can break. */
+    .prose table:has(th:nth-child(4)) {
+      hyphens: auto;
+      overflow-wrap: anywhere;
+    }
   }
 
   .prose h2[tabindex],
