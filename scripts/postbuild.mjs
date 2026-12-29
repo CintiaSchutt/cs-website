@@ -9,6 +9,7 @@
  *
  *   - 404.html      the same app shell, so unknown URLs show the "not found" page
  *   - notes/<slug>/index.html   one page per study note in src/content/notes/
+ *   - notes/<area>/index.html   one page per identity area in src/content/notes-roadmap.json
  *   - projects/<slug>/index.html   one page per case study in src/content/case-studies/
  *   - sitemap.xml   every route in src/content/pages.json, plus each note and case study
  *
@@ -31,13 +32,24 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.resolve(process.argv[2] ?? path.join(root, 'dist'));
 
-const { site, pages, notFound } = JSON.parse(
+const { site, pages, subpages, notFound } = JSON.parse(
   await readFile(path.join(root, 'src/content/pages.json'), 'utf8'),
 );
 
 // Study notes: title and summary come from each Markdown file's --- header.
 const notesDir = path.join(root, 'src/content/notes');
-const notePages = [];
+const notePages = [...subpages];
+
+// Identity areas have their own page. OSINT areas are all listed on /notes/osint.
+const areas = JSON.parse(await readFile(path.join(root, 'src/content/notes-roadmap.json'), 'utf8'));
+for (const area of areas.filter((item) => item.section === 'identity')) {
+  notePages.push({
+    path: `/notes/${area.id}`,
+    title: `${area.name} — Notes — ${site.name}`,
+    description: area.description,
+  });
+}
+
 for (const file of (await readdir(notesDir).catch(() => [])).filter((name) => name.endsWith('.md')).sort()) {
   const source = await readFile(path.join(notesDir, file), 'utf8');
   const header = /^---\r?\n([\s\S]*?)\r?\n---/.exec(source)?.[1] ?? '';

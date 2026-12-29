@@ -1,4 +1,4 @@
-/* Notes section: a docs-style layout with topics on the left and the note on the right. */
+/* Notes section: tiles, topic lists, flashcards, and single notes with their area's topics on the left. */
 @layer components {
   .notes {
     display: grid;
@@ -59,75 +59,290 @@
     font-weight: 500;
   }
 
-  .notes-nav__home {
-    margin-bottom: var(--space-2);
+  /* ---- Header with the Identity / OSINT / Flashcards switch ---- */
+
+  .notes-header {
+    padding-block: var(--space-4) var(--space-3);
   }
 
-  .notes-nav__group + .notes-nav__group {
-    margin-top: var(--space-3);
+  .notes-header__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
   }
 
-  /* Area headings use full ink and a heavier weight, so they read as headings
-     rather than as greyed-out (unwritten) topics. */
-  .notes-nav__category {
-    margin-bottom: 0.35rem;
-    padding-left: 0.75rem;
-    color: var(--color-ink);
-    font-size: var(--step--1);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  /* ---- Roadmap on /notes ---- */
-
-  .roadmap {
-    list-style: none;
-    padding: 0;
-  }
-
-  .roadmap__area {
-    padding-block: var(--space-3);
-    border-top: 1px solid var(--color-rule);
-  }
-
-  .roadmap__area h2 {
-    font-size: var(--step-2);
-  }
-
-  .roadmap__number {
-    color: var(--color-grape);
-    font-variant-numeric: lining-nums;
-  }
-
-  .roadmap__description {
-    margin-top: 0.25rem;
-    color: var(--color-ink-muted);
-  }
-
-  .roadmap__topics {
-    list-style: none;
-    padding: 0;
+  .notes-header .lede {
     margin-top: var(--space-2);
+  }
+
+  .notes-tabs {
+    display: flex;
+    padding: 0.25rem;
+    border-radius: 0.65rem;
+    background: var(--color-surface);
+    font-size: 1rem;
+  }
+
+  .notes-tabs a {
+    padding: 0.5rem 1.1rem;
+    border-radius: 0.45rem;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+  }
+
+  .notes-tabs a:hover {
+    color: var(--color-ink);
+  }
+
+  .notes-tabs a[aria-current] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .notes__study {
+    margin-bottom: var(--space-4);
+  }
+
+  /* ---- Tiles ---- */
+
+  .tiles {
+    list-style: none;
+    padding: 0;
     display: grid;
-    gap: 0.4rem var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: 1.15rem;
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.9rem;
+    background: var(--color-surface);
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+  }
+
+  .tile p + p {
+    margin-top: 0;
+  }
+
+  .tile h2 {
+    color: var(--color-ink);
+    font-size: 1.9rem;
+  }
+
+  /* The heading's link covers the whole tile, so screen readers hear only its name. */
+  .tile__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .tile__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .tile:has(.tile__link):hover {
+    border-color: var(--color-grape);
+  }
+
+  .tile__link:focus-visible {
+    outline: none;
+  }
+
+  .tile__link:focus-visible::after {
+    border-radius: 0.9rem;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .tile .tile__meta {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: var(--step--1);
   }
 
   @media (min-width: 40rem) {
-    .roadmap__topics {
+    .tiles--osint {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tiles--osint > :first-child {
+      grid-column: 1 / -1;
     }
   }
 
-  .roadmap__topics li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.5rem;
+  /* ---- Topic list ---- */
+
+  .topic-list {
+    list-style: none;
+    padding: 0;
   }
 
-  .roadmap__topic--planned > span:first-child {
+  .topic-list li {
+    padding-block: 1rem;
+    border-top: 1px solid var(--color-rule);
     color: var(--color-ink-muted);
+    font-size: 1rem;
+  }
+
+  .topic-list a {
+    font-size: var(--step-0);
+  }
+
+  .topic-list__planned {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .topic-list__status {
+    font-size: var(--step--1);
+  }
+
+  /* ---- Flashcards ---- */
+
+  .study__bar,
+  .study__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem var(--space-2);
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+  }
+
+  .study__card {
+    display: block;
+    width: 100%;
+    margin-block: var(--space-2) var(--space-3);
+    padding: 0;
+    border: 0;
+    border-radius: 1rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    perspective: 100rem;
+  }
+
+  .study__inner {
+    display: grid;
+    min-height: 22rem;
+    transform-style: preserve-3d;
+  }
+
+  .study__inner[data-flipped='true'] {
+    transform: rotateX(180deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .study__inner {
+      transition: transform 0.4s;
+    }
+  }
+
+  /* Both faces share one grid cell, so the card is as tall as the longer side. */
+  .study__face {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.25rem, 5vw, 3rem);
+    border-radius: 1rem;
+    background: var(--color-surface);
+    text-align: center;
+    overflow-wrap: anywhere;
+    backface-visibility: hidden;
+  }
+
+  .study__face > span {
+    max-width: var(--measure);
+  }
+
+  .study__face--question {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem);
+    line-height: 1.15;
+  }
+
+  .study__face--answer {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    transform: rotateX(180deg);
+  }
+
+  .study__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+
+  .study__count {
+    flex: 1;
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+  }
+
+  .study__count:first-child {
+    text-align: right;
+  }
+
+  .study__mark {
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 1px solid var(--color-ink-muted);
+    border-radius: 50%;
+    background: none;
+    color: var(--color-ink);
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+
+  .study__mark--known {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .study__footer {
+    align-items: center;
+    margin-top: var(--space-3);
+    font-size: var(--step--1);
+  }
+
+  /* Keyboard hints only where there is likely a keyboard. */
+  @media (hover: none) {
+    .study__keys {
+      display: none;
+    }
+  }
+
+  .study__result {
+    display: grid;
+    place-content: center;
+    gap: var(--space-1);
+    min-height: 22rem;
+    margin-bottom: var(--space-3);
+    padding: var(--space-3);
+    border-radius: 1rem;
+    background: var(--color-surface);
+    text-align: center;
+  }
+
+  .study__back {
+    margin-top: var(--space-3);
   }
 
   /* ---- A single note ---- */
@@ -211,7 +426,7 @@
   }
 
   /* Quiet text button: small and muted, only the colour changes on hover. */
-  .notes__back-to-top-button {
+  .text-button {
     padding: 0.25rem 0;
     border: 0;
     background: none;
@@ -220,7 +435,7 @@
     cursor: pointer;
   }
 
-  .notes__back-to-top-button:hover {
+  .text-button:hover {
     color: var(--color-ink);
   }
 
@@ -230,72 +445,6 @@
     border-bottom: 1px solid var(--color-rule);
     text-align: left;
     vertical-align: top;
-  }
-
-  /* Flashcards: question visible, answer revealed with <details>. */
-  .flashcards__hint {
-    color: var(--color-ink-muted);
-    font-size: var(--step--1);
-  }
-
-  .prose .flashcards__list {
-    list-style: none;
-    padding: 0;
-    margin-top: var(--space-2);
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  @media (min-width: 40rem) {
-    .prose .flashcards__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .prose .flashcards__list > li + li {
-    margin-top: 0;
-  }
-
-  .flashcard {
-    height: 100%;
-    border: 1px solid var(--color-rule);
-    border-radius: var(--radius);
-    background: var(--color-surface);
-  }
-
-  .flashcard__question {
-    display: block;
-    padding: var(--space-2);
-    font-weight: 500;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .flashcard__question::-webkit-details-marker {
-    display: none;
-  }
-
-  .flashcard__toggle {
-    display: block;
-    margin-top: 0.5rem;
-    color: var(--color-ink-muted);
-    font-size: var(--step--1);
-    font-weight: 400;
-  }
-
-  .flashcard__hide,
-  .flashcard[open] .flashcard__show {
-    display: none;
-  }
-
-  .flashcard[open] .flashcard__hide {
-    display: inline;
-  }
-
-  .flashcard__answer {
-    margin-inline: var(--space-2);
-    padding-block: var(--space-2);
-    border-top: 1px dashed var(--color-rule);
   }
 
   .prose h2[tabindex],

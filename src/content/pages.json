@@ -42,6 +42,20 @@
       "description": "Get in touch with Cintia Schutt by email, LinkedIn or GitHub."
     }
   ],
+  "subpages": [
+    {
+      "path": "/notes/osint",
+      "nav": "Notes",
+      "title": "OSINT — Notes — Cintia Schutt",
+      "description": "What public information can reveal, and how friends and family can stay safe online."
+    },
+    {
+      "path": "/notes/flashcards",
+      "nav": "Notes",
+      "title": "Flashcards — Notes — Cintia Schutt",
+      "description": "Study identity and access management with flashcards made from my notes."
+    }
+  ],
   "notFound": {
     "path": "/404",
     "nav": "Not found",

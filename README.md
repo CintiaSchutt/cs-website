@@ -71,7 +71,7 @@ To stop visitors' browsers contacting Google and tighten the policy further:
 ```
 src/content/                  the words: pages, projects, education, experience, strengths, site details
 src/content/notes/            study notes, one Markdown file per topic (oidc.md is /notes/oidc)
-src/content/notes-roadmap.ts  the Notes topics, grouped by area; unwritten topics show greyed out
+src/content/notes-roadmap.json  the Notes and OSINT topics, grouped by area; unwritten topics show as planned
 src/pages/                    one file per page
 src/components/               header, logo, theme toggle, project card, experience entry, and so on
 src/styles/                   tokens (colours, type, space), base, layout, components, notes

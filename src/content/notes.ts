@@ -1,5 +1,5 @@
-import { Lexer, Marked, type Tokens } from 'marked';
-import { roadmap } from './notes-roadmap';
+import { Marked, type Tokens } from 'marked';
+import { roadmap, type RoadmapArea } from './notes-roadmap';
 
 /**
  * Study notes, one Markdown file per topic in src/content/notes/.
@@ -11,26 +11,32 @@ import { roadmap } from './notes-roadmap';
  *   summary: One sentence shown in the topic list.
  *   ---
  *
- * The file name is the topic's slug in notes-roadmap.ts: oidc.md is /notes/oidc.
+ * The file name is the topic's slug in notes-roadmap.json: oidc.md is /notes/oidc.
  * The roadmap decides each note's area and order.
  *
- * A fenced block with the language "flashcards" becomes a set of cards. Cards
- * are separated by a blank line; each has a "Q:" line and an "A:" line (the
- * answer may continue on the next lines). Inline Markdown works in both.
+ * A fenced block with the language "flashcards" holds the note's cards, studied
+ * at /notes/flashcards#<slug>. In the note itself it shows as a link there.
+ * Cards are separated by a blank line; each has a "Q:" line and an "A:" line
+ * (the answer may continue on the next lines). Inline Markdown works in both.
  */
 
 export interface Note {
   slug: string;
   title: string;
-  /** The roadmap area's name, or "Other" for a note not in the roadmap. */
-  category: string;
+  /** The roadmap area, or undefined for a note not in the roadmap. */
+  area?: RoadmapArea;
   summary: string;
   html: string;
+  cards: Flashcard[];
 }
 
-export interface NoteCategory {
-  name: string;
-  notes: Note[];
+export interface Flashcard {
+  /** Stable while the question's wording is unchanged. Used to save progress. */
+  id: string;
+  /** Inline HTML. */
+  question: string;
+  /** Inline HTML. */
+  answer: string;
 }
 
 const files = import.meta.glob('./notes/*.md', { query: '?raw', import: 'default', eager: true }) as Record<
@@ -62,46 +68,31 @@ const escapeAttribute = (value: string) =>
 
 type RendererThis = { parser: { parseInline: (tokens: Tokens.Generic[]) => string } };
 
-interface Flashcard {
-  question: string;
-  answer: string;
-}
-
-function parseFlashcards(text: string): Flashcard[] {
-  return text
-    .split(/\n\s*\n/)
-    .map((block) => /^Q:\s*([\s\S]+?)\n\s*A:\s*([\s\S]+)$/.exec(block.trim()))
+/** The cards in a note's "flashcards" blocks. */
+function flashcardsIn(slug: string, body: string): Flashcard[] {
+  const marked = new Marked();
+  const inline = (source: string) => marked.parseInline(source, { async: false });
+  return marked
+    .lexer(body)
+    .filter((token): token is Tokens.Code => token.type === 'code' && token.lang === 'flashcards')
+    .flatMap((block) => block.text.split(/\n\s*\n/))
+    .map((card) => /^Q:\s*([\s\S]+?)\n\s*A:\s*([\s\S]+)$/.exec(card.trim()))
     .filter((match): match is RegExpExecArray => match !== null)
-    .map((match) => ({ question: match[1].trim(), answer: match[2].replace(/\s*\n\s*/g, ' ').trim() }));
-}
-
-/** Native <details> cards: keyboard and screen-reader friendly, and no script needed under the CSP. */
-function renderFlashcards(cards: Flashcard[], inline: (source: string) => string): string {
-  const items = cards
-    .map(
-      (card) =>
-        `<li><details class="flashcard"><summary class="flashcard__question">${inline(card.question)}` +
-        `<span class="flashcard__toggle" aria-hidden="true"><span class="flashcard__show">Show answer</span>` +
-        `<span class="flashcard__hide">Hide answer</span></span></summary>` +
-        `<div class="flashcard__answer">${inline(card.answer)}</div></details></li>`,
-    )
-    .join('');
-  return (
-    `<div class="flashcards"><p class="flashcards__hint">Answer in your head first, then open a card to check.</p>` +
-    `<ol class="flashcards__list">${items}</ol></div>\n`
-  );
+    .map(([, question, answer]) => ({
+      id: `${slug}:${question.trim()}`,
+      question: inline(question.trim()),
+      answer: inline(answer.replace(/\s*\n\s*/g, ' ').trim()),
+    }));
 }
 
 /** Markdown to HTML with the site's rules (headings from h2 with ids, external links in a new tab). Also used by case studies. */
-export function render(body: string): string {
+export function render(body: string, slug = ''): string {
   const used = new Set<string>();
   const marked = new Marked({
     renderer: {
-      code(this: RendererThis, { text, lang }: Tokens.Code) {
+      code({ lang }: Tokens.Code) {
         if (lang !== 'flashcards') return false;
-        const cards = parseFlashcards(text);
-        if (cards.length === 0) return false;
-        return renderFlashcards(cards, (source) => this.parser.parseInline(Lexer.lexInline(source) as Tokens.Generic[]));
+        return `<p><a class="button button--secondary" href="/notes/flashcards#${slug}">Study the flashcards</a></p>\n`;
       },
       // External links open in a new tab, like components/ExternalLink.tsx.
       // Links between notes (/notes/...) keep marked's default output.
@@ -125,7 +116,7 @@ export function render(body: string): string {
   return marked.parse(body, { async: false });
 }
 
-const areaForSlug = new Map(roadmap.flatMap((area) => area.topics.map((topic) => [topic.slug, area.name])));
+const areaForSlug = new Map(roadmap.flatMap((area) => area.topics.map((topic) => [topic.slug, area])));
 
 const notesBySlug = new Map<string, Note>(
   Object.entries(files).map(([file, source]) => {
@@ -134,25 +125,19 @@ const notesBySlug = new Map<string, Note>(
     const note: Note = {
       slug,
       title: data.title ?? slug,
-      category: areaForSlug.get(slug) ?? 'Other',
+      area: areaForSlug.get(slug),
       summary: data.summary ?? '',
-      html: render(body),
+      html: render(body, slug),
+      cards: flashcardsIn(slug, body),
     };
     return [slug, note];
   }),
 );
 
-/** Published notes grouped by roadmap area, in roadmap order. Areas with no notes yet are left out. */
-export const noteCategories: NoteCategory[] = [
-  ...roadmap.map((area) => ({
-    name: area.name,
-    notes: area.topics.map((topic) => notesBySlug.get(topic.slug)).filter((note): note is Note => !!note),
-  })),
-  {
-    name: 'Other',
-    notes: [...notesBySlug.values()].filter((note) => note.category === 'Other'),
-  },
-].filter((category) => category.notes.length > 0);
+/** An area's published notes, in roadmap order. */
+export function notesInArea(area: RoadmapArea): Note[] {
+  return area.topics.map((topic) => notesBySlug.get(topic.slug)).filter((note): note is Note => !!note);
+}
 
 export function noteForSlug(slug: string): Note | undefined {
   return notesBySlug.get(slug);
