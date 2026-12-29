@@ -1,17 +1,15 @@
-/* Notes section: tiles, topic lists, flashcards, and single notes with their area's topics on the left. */
+/* Notes section: tiles, topic lists, flashcards, and single notes with their area's topics on the right. */
 @layer components {
+  /* Starts with the same line as the topic list, so both pages share one frame. */
   .notes {
     display: grid;
     gap: var(--space-3);
     padding-top: var(--space-3);
+    border-top: 1px solid var(--color-rule);
   }
 
   .notes__main {
     min-width: 0;
-  }
-
-  .notes__main .page-header {
-    padding-block: var(--space-2) var(--space-3);
   }
 
   /* ---- Sidebar ---- */
@@ -33,6 +31,15 @@
 
   .notes__menu-wide {
     display: none;
+  }
+
+  .notes__sidebar-title {
+    margin-bottom: var(--space-1);
+    padding-left: calc(0.75rem + 2px);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
   }
 
   .notes-nav ul {
@@ -75,8 +82,17 @@
     gap: var(--space-2) var(--space-3);
   }
 
-  .notes-header .lede {
+  .notes-header__intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
     margin-top: var(--space-2);
+  }
+
+  .notes-header__intro .lede {
+    flex: 0 1 var(--measure);
   }
 
   .notes-tabs {
@@ -105,24 +121,6 @@
 
   .notes-header .notes__breadcrumb {
     margin-bottom: var(--space-1);
-  }
-
-  .notes__study {
-    margin-bottom: var(--space-3);
-  }
-
-  /* On wide screens the study link sits on the description's line, at the right. */
-  @media (min-width: 60rem) {
-    .notes-area__intro {
-      position: relative;
-    }
-
-    .notes-area__intro .notes__study {
-      position: absolute;
-      right: 0;
-      bottom: var(--space-3);
-      margin: 0;
-    }
   }
 
   .notes-area__next {
@@ -491,6 +489,10 @@
     font-size: var(--step-1);
   }
 
+  .prose > :first-child {
+    margin-top: 0;
+  }
+
   .prose ul,
   .prose ol {
     padding-left: 1.25rem;
@@ -573,6 +575,11 @@
     vertical-align: top;
   }
 
+  /* Columns stay wide enough for the longest word in their heading. */
+  .prose th {
+    overflow-wrap: break-word;
+  }
+
   .prose h2[tabindex],
   .prose h3[tabindex] {
     scroll-margin-top: var(--space-3);
@@ -582,17 +589,8 @@
 
   @media (min-width: 52rem) {
     .notes {
-      grid-template-columns: 13rem minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 13rem;
       gap: var(--space-4);
-    }
-
-    /* The sidebar comes after the note in the HTML, so keyboard users reach the note first. */
-    .notes__sidebar {
-      grid-area: 1 / 1;
-    }
-
-    .notes__main {
-      grid-area: 1 / 2;
     }
 
     .notes__menu {

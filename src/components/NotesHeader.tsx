@@ -13,10 +13,15 @@ interface Props {
   lede?: ReactNode;
   /** The page one level up, shown as a link above the title. */
   parent?: { label: string; to: string };
+  /** A link beside the lede, such as "Study 9 flashcards". */
+  action?: ReactNode;
 }
 
-/** Title on the left, Identity / OSINT / Flashcards switch on the right. */
-export function NotesHeader({ title, current, lede, parent }: Props) {
+/**
+ * The same frame on every Notes page, so nothing jumps when you move between them:
+ * back link, title and lede on the left, section switch and action on the right.
+ */
+export function NotesHeader({ title, current, lede, parent, action }: Props) {
   return (
     <header className="notes-header">
       {parent ? (
@@ -36,7 +41,12 @@ export function NotesHeader({ title, current, lede, parent }: Props) {
           ))}
         </nav>
       </div>
-      {lede ? <p className="lede">{lede}</p> : null}
+      {lede ? (
+        <div className="notes-header__intro">
+          <p className="lede">{lede}</p>
+          {action}
+        </div>
+      ) : null}
     </header>
   );
 }

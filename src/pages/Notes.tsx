@@ -1,5 +1,4 @@
 import { NotesHeader } from '../components/NotesHeader';
-import { PageHeader } from '../components/PageHeader';
 import { noteAfter, noteForSlug, notesInArea } from '../content/notes';
 import { areaPath, identityAreas, osintAreas, type RoadmapArea } from '../content/notes-roadmap';
 import { Link, NavLink } from '../router';
@@ -13,11 +12,9 @@ function cardCount(area: RoadmapArea): number {
 function StudyLink({ deck, count }: { deck: string; count: number }) {
   if (count === 0) return null;
   return (
-    <p className="notes__study">
-      <Link to={`/notes/flashcards#${deck}`} className="arrow-link">
-        Study {count} flashcards <span aria-hidden="true">→</span>
-      </Link>
-    </p>
+    <Link to={`/notes/flashcards#${deck}`} className="arrow-link">
+      Study {count} flashcards <span aria-hidden="true">→</span>
+    </Link>
   );
 }
 
@@ -80,15 +77,13 @@ export function NotesArea({ area }: { area: RoadmapArea }) {
   const next = identityAreas[identityAreas.indexOf(area) + 1];
   return (
     <div className="container page">
-      <div className="notes-area__intro">
-        <NotesHeader
-          title={area.name}
-          current="identity"
-          lede={area.description}
-          parent={{ label: 'Notes', to: '/notes' }}
-        />
-        <StudyLink deck={area.id} count={cardCount(area)} />
-      </div>
+      <NotesHeader
+        title={area.name}
+        current="identity"
+        lede={area.description}
+        parent={{ label: 'Notes', to: '/notes' }}
+        action={<StudyLink deck={area.id} count={cardCount(area)} />}
+      />
       <TopicList area={area} />
       {next ? (
         <p className="notes-area__next">
@@ -125,7 +120,7 @@ export function NotesOsint() {
   );
 }
 
-/** The other notes in the same area: on the left on wide screens, a menu below the note on small ones. */
+/** The other notes in the same area: on the right on wide screens, a menu below the note on small ones. */
 function NotesSidebar({ area }: { area: RoadmapArea }) {
   const list = (
     <nav aria-label={area.name} className="notes-nav">
@@ -145,7 +140,10 @@ function NotesSidebar({ area }: { area: RoadmapArea }) {
         <summary>More in {area.name}</summary>
         {list}
       </details>
-      <div className="notes__menu-wide">{list}</div>
+      <div className="notes__menu-wide">
+        <p className="notes__sidebar-title">{area.name}</p>
+        {list}
+      </div>
     </aside>
   );
 }
@@ -157,19 +155,15 @@ export function NotePage({ slug }: { slug: string }) {
 
   return (
     <div className="container page">
+      <NotesHeader
+        title={note.title}
+        current={note.area?.section ?? 'identity'}
+        lede={note.summary}
+        parent={note.area ? { label: note.area.name, to: areaPath(note.area) } : { label: 'Notes', to: '/notes' }}
+        action={<StudyLink deck={slug} count={note.cards.length} />}
+      />
       <div className="notes">
         <div className="notes__main">
-          <p className="notes__breadcrumb">
-            <Link to="/notes">Notes</Link>
-            {note.area ? (
-              <>
-                {' '}
-                <span aria-hidden="true">/</span> <Link to={areaPath(note.area)}>{note.area.name}</Link>
-              </>
-            ) : null}
-          </p>
-          <PageHeader title={note.title} lede={note.summary} />
-          <StudyLink deck={slug} count={note.cards.length} />
           {/* The site's own Markdown files (src/content/notes), converted to HTML in notes.ts. */}
           <article className="prose" dangerouslySetInnerHTML={{ __html: note.html }} />
           <div className="notes__end">
