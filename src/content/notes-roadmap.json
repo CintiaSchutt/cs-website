@@ -92,10 +92,10 @@
     ]
   },
   {
-    "id": "osint-family",
+    "id": "online-safety",
     "section": "osint",
-    "name": "For friends and family",
-    "description": "Short safety guides, without jargon.",
+    "name": "Online safety",
+    "description": "Short, practical guides to protecting your information.",
     "topics": [
       { "slug": "email-breach-check", "title": "Check if your email was in a breach" },
       { "slug": "fake-delivery-texts", "title": "Spot a fake delivery text" },
