@@ -23,8 +23,8 @@
     /* Colour: light (also the fallback) */
     --color-bg: #f8eee7;
     --color-surface: #f4decb;
-    --color-card: var(--color-bg);
-    --color-card-border: #d3c0b1;
+    --color-card: #fcf7f3;
+    --color-card-border: #e6d8cc;
     --color-ink: #202020;
     --color-ink-muted: #5f5f5f;
     --color-accent: #49274a;

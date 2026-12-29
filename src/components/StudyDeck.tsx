@@ -29,6 +29,9 @@ export function StudyDeck({ title, cards, notesPath }: Props) {
   });
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  // Answering unlocks once the answer has been seen, and stays unlocked if the card is turned back.
+  const [seen, setSeen] = useState(false);
+  const cardRef = useRef<HTMLButtonElement>(null);
   const resultRef = useRef<HTMLHeadingElement>(null);
 
   const card: Flashcard | undefined = round[index];
@@ -37,21 +40,32 @@ export function StudyDeck({ title, cards, notesPath }: Props) {
   const knownInRound = answered.filter((item) => known.has(item.id)).length;
   const learningInDeck = cards.filter((item) => !known.has(item.id));
 
+  const flip = () => {
+    setFlipped(!flipped);
+    setSeen(true);
+  };
+
+  const showCard = (nextIndex: number) => {
+    setIndex(nextIndex);
+    setFlipped(false);
+    setSeen(false);
+  };
+
   const mark = (knowsIt: boolean) => {
-    if (!card) return;
+    if (!card || !seen) return;
     const next = new Set(known);
     if (knowsIt) next.add(card.id);
     else next.delete(card.id);
     setKnown(next);
     saveKnown(next);
-    setIndex(index + 1);
-    setFlipped(false);
+    showCard(index + 1);
+    // The answer buttons hide again, so keyboard focus goes back to the card.
+    cardRef.current?.focus({ preventScroll: true });
   };
 
   const start = (nextRound: Flashcard[]) => {
     setRound(nextRound);
-    setIndex(0);
-    setFlipped(false);
+    showCard(0);
   };
 
   // Space flips; the arrows answer. Buttons and links keep their own Space key.
@@ -62,7 +76,7 @@ export function StudyDeck({ title, cards, notesPath }: Props) {
       if (event.key === 'ArrowRight') mark(true);
       else if (event.key === 'ArrowLeft') mark(false);
       else if (event.key === ' ' && !(event.target as HTMLElement).closest('button, a, input')) {
-        setFlipped((value) => !value);
+        flip();
       } else return;
       event.preventDefault();
     };
@@ -116,15 +130,19 @@ export function StudyDeck({ title, cards, notesPath }: Props) {
           className="text-button"
           onClick={() => {
             setRound([...answered, ...shuffled(round.slice(index))]);
-            setFlipped(false);
+            showCard(index);
           }}
         >
           Shuffle
         </button>
       </div>
 
+      <div className="study__progress" aria-hidden="true">
+        <div style={{ transform: `scaleX(${index / round.length})` }} />
+      </div>
+
       {/* The key gives each card a fresh element, so the next answer never shows while a card turns back. */}
-      <button type="button" className="study__card" onClick={() => setFlipped(!flipped)}>
+      <button ref={cardRef} type="button" className="study__card" onClick={flip}>
         <span key={`${card.id}:${index}`} className="study__inner" data-flipped={flipped}>
           <span className="study__face study__face--question" aria-hidden={flipped}>
             <span dangerouslySetInnerHTML={{ __html: card.question }} />
@@ -142,7 +160,7 @@ export function StudyDeck({ title, cards, notesPath }: Props) {
         dangerouslySetInnerHTML={{ __html: flipped ? card.answer : card.question }}
       />
 
-      <div className="study__actions">
+      <div className="study__actions study__answers" data-ready={seen}>
         <button type="button" className="study__mark" onClick={() => mark(false)}>
           <span aria-hidden="true">✕</span>
           Still learning
@@ -152,7 +170,6 @@ export function StudyDeck({ title, cards, notesPath }: Props) {
           Know it
         </button>
       </div>
-      <p className="study__keys">Keyboard: Space to flip, ← or → to answer</p>
     </section>
   );
 }

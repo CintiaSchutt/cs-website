@@ -391,17 +391,26 @@
     color: var(--color-on-accent);
   }
 
-  .study__keys {
-    margin-top: var(--space-3);
-    color: var(--color-ink-muted);
-    font-size: var(--step--1);
-    text-align: center;
+  /* Hidden until the answer has been seen. The space is kept, so nothing jumps. */
+  .study__answers[data-ready='false'] {
+    visibility: hidden;
   }
 
-  /* Keyboard hints only where there is likely a keyboard. */
-  @media (hover: none) {
-    .study__keys {
-      display: none;
+  .study__progress {
+    height: 2px;
+    margin-top: var(--space-1);
+    background: var(--color-rule);
+  }
+
+  .study__progress > div {
+    height: 100%;
+    background: var(--color-accent);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .study__progress > div {
+      transition: transform 0.3s;
     }
   }
 
