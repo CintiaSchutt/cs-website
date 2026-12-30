@@ -48,6 +48,7 @@ export const projects: Project[] = [
     whatIDid: [
       'Built it to be keyboard-friendly, with light and dark themes.',
       'Added a strict Content-Security-Policy and left out trackers and third-party scripts.',
+      'Built a notes section from Markdown files, with flashcards that save progress only in the visitor’s browser.',
       'Set up automatic checks and deployment with GitHub Actions.',
     ],
     whatILearned:

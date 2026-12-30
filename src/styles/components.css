@@ -30,7 +30,7 @@
     min-height: 2.75rem;
     padding: 0.6rem 1.6rem;
     border: 1px solid var(--color-accent);
-    border-radius: 999px;
+    border-radius: var(--radius);
     font-weight: 500;
     text-decoration: none;
   }
@@ -62,7 +62,7 @@
   }
 
   .button--secondary:hover {
-    background: var(--color-surface);
+    background: var(--color-card);
   }
 
   .button--link:hover {
@@ -432,6 +432,12 @@
     border-radius: var(--radius);
   }
 
+  /* Starts with the same line as a note. */
+  .case-study {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-rule);
+  }
+
   .case-study__note {
     color: var(--color-ink-muted);
     font-size: var(--step--1);
@@ -480,7 +486,7 @@
     padding: 0.75rem var(--space-2);
     border: 1px solid var(--color-rule);
     border-radius: var(--radius);
-    background: var(--color-surface);
+    background: var(--color-card);
   }
 
   .prose .flow > li + li {

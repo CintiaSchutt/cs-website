@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { Layout } from './components/Layout';
 import { caseStudyForSlug } from './content/case-studies';
 import { noteForSlug } from './content/notes';
+import { identityAreas } from './content/notes-roadmap';
 import { notFoundPage, pageForPath, siteMeta, type PageMeta } from './content/pages';
 import { applyPageMeta } from './lib/meta';
 import { About } from './pages/About';
@@ -10,7 +11,8 @@ import { Contact } from './pages/Contact';
 import { Experience } from './pages/Experience';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
-import { NotePage, NotesIndex } from './pages/Notes';
+import { Flashcards } from './pages/Flashcards';
+import { NotePage, NotesArea, NotesIndex, NotesOsint } from './pages/Notes';
 import { Projects } from './pages/Projects';
 import { useRouter } from './router';
 
@@ -20,8 +22,19 @@ const routes: Record<string, () => ReactNode> = {
   '/experience': Experience,
   '/projects': Projects,
   '/notes': NotesIndex,
+  '/notes/osint': NotesOsint,
+  '/notes/flashcards': Flashcards,
+  ...Object.fromEntries(identityAreas.map((area) => [`/notes/${area.id}`, () => <NotesArea area={area} />])),
   '/contact': Contact,
 };
+
+/** Metadata for /notes/<area id>, built from the roadmap. */
+function areaMeta(path: string): PageMeta | undefined {
+  const area = identityAreas.find((item) => path === `/notes/${item.id}`);
+  return area
+    ? { path, nav: 'Notes', title: `${area.name} — Notes — ${siteMeta.name}`, description: area.description }
+    : undefined;
+}
 
 /** Metadata for /notes/<slug>, built from the note itself. */
 function noteMeta(path: string): PageMeta | undefined {
@@ -46,7 +59,7 @@ export function App() {
     ? () => <CaseStudyPage slug={path.slice('/projects/'.length)} />
     : undefined;
   const Page = routes[path] ?? notePage ?? caseStudyPage ?? NotFound;
-  const meta = pageForPath(path) ?? noteMeta(path) ?? caseStudyMeta(path) ?? notFoundPage;
+  const meta = pageForPath(path) ?? areaMeta(path) ?? noteMeta(path) ?? caseStudyMeta(path) ?? notFoundPage;
 
   useEffect(() => {
     applyPageMeta(meta);

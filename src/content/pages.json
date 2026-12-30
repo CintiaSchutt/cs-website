@@ -33,13 +33,27 @@
       "path": "/notes",
       "nav": "Notes",
       "title": "Notes — Cintia Schutt",
-      "description": "Study notes on identity and access management: short summaries in my own words."
+      "description": "Study notes on identity and access management, and practical guides to staying safe online."
     },
     {
       "path": "/contact",
       "nav": "Contact",
       "title": "Contact — Cintia Schutt",
       "description": "Get in touch with Cintia Schutt by email, LinkedIn or GitHub."
+    }
+  ],
+  "subpages": [
+    {
+      "path": "/notes/osint",
+      "nav": "Notes",
+      "title": "OSINT — Notes — Cintia Schutt",
+      "description": "What public information can reveal, and how to stay safe online."
+    },
+    {
+      "path": "/notes/flashcards",
+      "nav": "Notes",
+      "title": "Flashcards — Notes — Cintia Schutt",
+      "description": "Study identity and access management with flashcards made from my notes."
     }
   ],
   "notFound": {

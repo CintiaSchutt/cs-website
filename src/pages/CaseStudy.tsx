@@ -1,4 +1,4 @@
-import { PageHeader } from '../components/PageHeader';
+import { NotesHeader } from '../components/NotesHeader';
 import { caseStudyForSlug } from '../content/case-studies';
 import { Link } from '../router';
 import { NotFound } from './NotFound';
@@ -10,12 +10,11 @@ export function CaseStudyPage({ slug }: { slug: string }) {
 
   return (
     <div className="container page">
-      <p className="notes__breadcrumb">
-        <Link to="/projects">Projects</Link> <span aria-hidden="true">/</span> Case study
-      </p>
-      <PageHeader title={study.title} lede={study.summary} />
-      {/* The site's own Markdown file (src/content/case-studies), converted to HTML in case-studies.ts. */}
-      <article className="prose case-study" dangerouslySetInnerHTML={{ __html: study.html }} />
+      <NotesHeader title={study.title} lede={study.summary} parent={{ label: 'Projects', to: '/projects' }} />
+      <div className="case-study">
+        {/* The site's own Markdown file (src/content/case-studies), converted to HTML in case-studies.ts. */}
+        <article className="prose" dangerouslySetInnerHTML={{ __html: study.html }} />
+      </div>
       <p className="case-study__back">
         <Link to="/projects">← All projects</Link>
       </p>
