@@ -11,6 +11,8 @@ Pictures, maps and documents all carry clues about **where, when and who**, ofte
 
 Search with a picture instead of words. It helps you find the original, spot a fake profile, or see where your own photo is used.
 
+> **Careful:** searching with a picture sends it to that company. Don't use photos of children, ID cards or private documents.
+
 - [Google](https://www.google.com), [Bing](https://www.bing.com), [Yandex Images](https://yandex.com/images): similar pictures.
 - [TinEye](https://tineye.com): copies of the same picture.
 - [Search by Image](https://addons.mozilla.org/en-US/firefox/addon/search_by_image/): a Firefox add-on that searches several sites with a right-click.

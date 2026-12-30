@@ -11,6 +11,8 @@ Every website leaves public records: **who registered it, when, and where it run
 
 Three quick checks for a shop or a link you aren't sure about:
 
+> **Careful:** don't open the link to check it. Type the website's name into the tools below instead.
+
 1. **Age.** Look it up on [Who.is](https://who.is). A "well-known store" registered last week is a bad sign.
 2. **Reputation.** Paste the address into [VirusTotal](https://www.virustotal.com). A clean result means "nothing known yet", not "safe".
 3. **History.** See if the [Wayback Machine](https://web.archive.org) has older copies.

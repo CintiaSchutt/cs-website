@@ -13,6 +13,8 @@ Look yourself up the way a stranger would, write down what you find, then **remo
 - Keep a short list: what you found, where, and what you want to do about it.
 - Only look up **yourself**, or someone who asked you to help.
 
+> **Careful:** these guides link to websites run by other people, and websites change. A lookup site should never need your email password, SIN or bank details. If one asks, close the page.
+
 ## 1. Search for yourself
 
 Put each one in quotes, in Google and one other search engine:
@@ -30,6 +32,8 @@ The last one often finds an old résumé with your phone number and address on i
 
 - Look up your email on [Have I Been Pwned](https://haveibeenpwned.com). If it shows up, follow [Check if your email was in a breach](/notes/email-breach-check).
 - Search for your usual username. Old accounts you forgot are the ones to close. [JustDeleteMe](https://justdeleteme.xyz) links to the delete page of many sites.
+
+> **Careful:** JustDeleteMe is only a list of links, and it never needs your password. Before you sign in to delete an account, check that the address at the top is the real site's address. If you aren't sure, type the address yourself.
 
 ## 3. Check your photos
 

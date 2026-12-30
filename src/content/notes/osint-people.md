@@ -9,6 +9,8 @@ A name, phone number, email or username is often enough to connect someone's acc
 
 Links checked in December 2026. Use these for yourself, or with the person's permission.
 
+> **Careful:** many of these sites have ads that look like buttons, or push you to buy a report. Don't pay, don't install anything, and say no if a page asks to send you notifications. The details are often old or wrong.
+
 ## People search websites
 
 These sites collect public records and sell or show them: addresses, phone numbers, relatives. Most cover the **United States**.

@@ -41,6 +41,8 @@ Search the number in quotes, or look it up on [800notes](https://800notes.com), 
 2. Change the password you typed, and anywhere else you used it.
 3. Report it to your local police and to [Report Cybercrime and Fraud](https://reportcyberandfraud.canada.ca), or call the Canadian Anti-Fraud Centre at 1-888-495-8501.
 
+> **Careful:** scammers often come back. Someone who promises to recover your money for a fee is running another scam. Never let a caller control your computer or phone.
+
 ## Sources
 
 - Canadian Centre for Cyber Security: [Smishing: protect yourself from SMS attacks (ITSAP.00.103)](https://www.cyber.gc.ca/en/guidance/smishing-protect-yourself-sms-attacks-itsap00103)
