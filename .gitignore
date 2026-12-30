@@ -5,6 +5,10 @@ dist/
 *.local
 *.tsbuildinfo
 
+# Environment files (secrets never go in git)
+.env
+.env.*
+
 # Logs
 npm-debug.log*
 yarn-error.log*
