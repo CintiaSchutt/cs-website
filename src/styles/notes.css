@@ -211,14 +211,9 @@
     font-size: var(--step--1);
   }
 
-  @media (min-width: 40rem) {
-    .tiles--osint {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .tiles--osint > :first-child {
-      grid-column: 1 / -1;
-    }
+  /* OSINT tiles hold whole lists, so each takes the full width. */
+  .tiles--osint {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* ---- Topic list ---- */

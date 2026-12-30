@@ -32,5 +32,5 @@ export const osintAreas = roadmap.filter((area) => area.section === 'osint');
 
 /** The page that lists an area's notes. */
 export function areaPath(area: RoadmapArea): string {
-  return area.section === 'osint' ? '/notes/osint' : `/notes/${area.id}`;
+  return area.section === 'osint' ? `/notes/osint#${area.id}` : `/notes/${area.id}`;
 }

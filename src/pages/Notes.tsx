@@ -92,7 +92,7 @@ export function NotesArea({ area }: { area: RoadmapArea }) {
   );
 }
 
-/** /notes/osint: every OSINT area on one page, the first one full width. */
+/** /notes/osint: every OSINT area on one page. */
 export function NotesOsint() {
   return (
     <div className="container page">
