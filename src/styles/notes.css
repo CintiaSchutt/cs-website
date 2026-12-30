@@ -522,9 +522,16 @@
     background: none;
   }
 
-  .prose blockquote {
+  .prose blockquote,
+  .notes__warning {
     padding-left: var(--space-2);
     border-left: 3px solid var(--color-grape);
+  }
+
+  .notes__warning {
+    max-width: var(--measure);
+    margin-bottom: var(--space-3);
+    font-size: 1rem;
   }
 
   .prose table {

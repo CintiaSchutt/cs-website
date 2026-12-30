@@ -15,8 +15,6 @@ A **data breach** is when a company's data gets out, often with emails and passw
 
 "No results" is good news, not a guarantee. It only covers breaches that the site knows about.
 
-> **Careful:** you only need to type your email address, never its password. An email saying "you were hacked, click here" may be a scam. Type **haveibeenpwned.com** yourself instead.
-
 ## If you are in one
 
 1. **Change that password** on the site's own page. Don't use a link from an email.
@@ -28,8 +26,6 @@ A **data breach** is when a company's data gets out, often with emails and passw
 ## Is it safe to type a password there?
 
 The [Pwned Passwords](https://haveibeenpwned.com/Passwords) page checks if a password has leaked. It scrambles the password on your device and sends only the first 5 characters of the result, so the site never sees the password. If you aren't comfortable with that, skip it and just change the password.
-
-> **Careful:** don't type a password you use into any other "password checker".
 
 ## Sources
 

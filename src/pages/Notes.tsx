@@ -92,6 +92,17 @@ export function NotesArea({ area }: { area: RoadmapArea }) {
   );
 }
 
+/** At the top of the OSINT page and every OSINT guide, because a guide may be opened directly. */
+function LinkWarning() {
+  return (
+    <p className="notes__warning">
+      <strong>Be careful with links.</strong> These pages link to websites I don't run, and they can change. Check the
+      address before you sign in or type anything personal. If a page asks for money, your SIN or bank details, or
+      starts a download you didn't ask for, close it.
+    </p>
+  );
+}
+
 /** /notes/osint: every OSINT area on one page. */
 export function NotesOsint() {
   return (
@@ -101,6 +112,7 @@ export function NotesOsint() {
         current="osint"
         lede="Open-source intelligence: what public information can tell us, and how to stay safe."
       />
+      <LinkWarning />
       <div className="tiles tiles--osint">
         {osintAreas.map((area) => (
           <section key={area.id} className="tile" aria-labelledby={area.id}>
@@ -157,6 +169,7 @@ export function NotePage({ slug }: { slug: string }) {
       />
       <div className="notes">
         <div className="notes__main">
+          {note.area?.section === 'osint' ? <LinkWarning /> : null}
           {/* The site's own Markdown files (src/content/notes), converted to HTML in notes.ts. */}
           <article className="prose" dangerouslySetInnerHTML={{ __html: note.html }} />
           <NotesEnd next={next && { label: next.title, to: `/notes/${next.slug}` }}>

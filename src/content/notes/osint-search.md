@@ -45,8 +45,6 @@ Each one gives different results, so try at least two.
 
 ## Lists of tools
 
-> **Careful:** these lists are long, and nobody checks every link every day. Don't install anything or pay for a tool you don't know. For a simple check of yourself, you don't need them: follow [Check what's public about you](/notes/privacy-check).
-
 - [Bellingcat's toolkit](https://bellingcat.gitbook.io/toolkit): tools chosen and explained by investigators. Start here.
 - [OSINT Framework](https://osintframework.com): a map of tools by topic.
 - [IntelTechniques](https://inteltechniques.com/tools): search forms, plus a good [data removal guide](https://inteltechniques.com/workbook.html).
