@@ -432,6 +432,12 @@
     border-radius: var(--radius);
   }
 
+  /* Starts with the same line as a note. */
+  .case-study {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-rule);
+  }
+
   .case-study__note {
     color: var(--color-ink-muted);
     font-size: var(--step--1);

@@ -19,6 +19,7 @@ interface Props {
 /**
  * Says where you are. The title sits at the same height on every Notes page.
  * Main pages show the section switch; pages inside a section show a link back.
+ * Case studies use it too.
  */
 export function NotesHeader({ title, current, lede, parent }: Props) {
   return (
