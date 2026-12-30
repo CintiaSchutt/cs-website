@@ -502,7 +502,7 @@
     font-size: 0.9em;
     padding: 0.1em 0.3em;
     border-radius: 0.25rem;
-    background: var(--color-surface);
+    background: var(--color-card);
   }
 
   /* Long lines (URLs, tokens) wrap instead of scrolling sideways. */
@@ -513,7 +513,7 @@
     overflow-wrap: anywhere;
     padding: var(--space-2);
     border-radius: var(--radius);
-    background: var(--color-surface);
+    background: var(--color-card);
   }
 
   .prose pre code {
