@@ -108,7 +108,7 @@ export function NotesOsint() {
               {area.name}
             </h2>
             <p>{area.description}</p>
-            {area.topics.length > 0 ? <TopicList area={area} /> : <p className="tile__meta">Nothing here yet</p>}
+            <TopicList area={area} />
           </section>
         ))}
       </div>

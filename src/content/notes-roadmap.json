@@ -115,12 +115,5 @@
       { "slug": "osint-images-maps", "title": "Images, maps and files" },
       { "slug": "osint-websites", "title": "Websites and networks" }
     ]
-  },
-  {
-    "id": "osint-finds",
-    "section": "osint",
-    "name": "Finds",
-    "description": "What I looked for, how I checked it, and how sure I am.",
-    "topics": []
   }
 ]
