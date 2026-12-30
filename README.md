@@ -70,7 +70,8 @@ To stop visitors' browsers contacting Google and tighten the policy further:
 
 ```
 src/content/                  the words: pages, projects, education, experience, strengths, site details
-src/content/notes/            study notes, one Markdown file per topic (oidc.md is /notes/oidc)
+src/content/notes/            study notes, one Markdown file per topic (oidc.md is /notes/oidc), with its flashcards
+src/content/case-studies/     longer project write-ups, one Markdown file each (fin-tracker.md is /projects/fin-tracker)
 src/content/notes-roadmap.json  the Notes and OSINT topics, grouped by area; unwritten topics show as planned
 src/pages/                    one file per page
 src/components/               header, logo, theme toggle, project card, experience entry, and so on
