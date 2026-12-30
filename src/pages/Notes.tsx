@@ -5,29 +5,18 @@ import { areaPath, identityAreas, osintAreas, type RoadmapArea } from '../conten
 import { Link, NavLink } from '../router';
 import { NotFound } from './NotFound';
 
-function cardCount(area: RoadmapArea): number {
-  return notesInArea(area).reduce((total, note) => total + note.cards.length, 0);
-}
-
 interface NotesEndProps {
   next?: { label: string; to: string };
-  deck: string;
-  cardCount: number;
   children?: ReactNode;
 }
 
-/** The end of an area or a note: what to read next, and its flashcards. */
-function NotesEnd({ next, deck, cardCount, children }: NotesEndProps) {
+/** The end of an area or a note: what to read next. */
+function NotesEnd({ next, children }: NotesEndProps) {
   return (
     <div className="notes__end">
       {next ? (
         <Link to={next.to} className="arrow-link">
           Next: {next.label} <span aria-hidden="true">→</span>
-        </Link>
-      ) : null}
-      {cardCount > 0 ? (
-        <Link to={`/notes/flashcards#${deck}`} className="arrow-link">
-          Study {cardCount} flashcards <span aria-hidden="true">→</span>
         </Link>
       ) : null}
       {children}
@@ -49,9 +38,7 @@ export function NotesIndex() {
               </Link>
             </h2>
             <p>{area.description}</p>
-            <p className="tile__meta">
-              {notesInArea(area).length} notes, {cardCount(area)} flashcards
-            </p>
+            <p className="tile__meta">{notesInArea(area).length} notes</p>
           </li>
         ))}
       </ul>
@@ -100,11 +87,7 @@ export function NotesArea({ area }: { area: RoadmapArea }) {
         parent={{ label: 'Notes', to: '/notes' }}
       />
       <TopicList area={area} />
-      <NotesEnd
-        next={next && { label: next.name, to: areaPath(next) }}
-        deck={area.id}
-        cardCount={cardCount(area)}
-      />
+      {next ? <NotesEnd next={{ label: next.name, to: areaPath(next) }} /> : null}
     </div>
   );
 }
@@ -176,11 +159,7 @@ export function NotePage({ slug }: { slug: string }) {
         <div className="notes__main">
           {/* The site's own Markdown files (src/content/notes), converted to HTML in notes.ts. */}
           <article className="prose" dangerouslySetInnerHTML={{ __html: note.html }} />
-          <NotesEnd
-            next={next && { label: next.title, to: `/notes/${next.slug}` }}
-            deck={slug}
-            cardCount={note.cards.length}
-          >
+          <NotesEnd next={next && { label: next.title, to: `/notes/${next.slug}` }}>
             <button type="button" className="text-button" onClick={backToTop}>
               Back to top <span aria-hidden="true">↑</span>
             </button>

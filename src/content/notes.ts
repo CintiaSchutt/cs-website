@@ -15,8 +15,8 @@ import { roadmap, type RoadmapArea } from './notes-roadmap';
  * The roadmap decides each note's area and order.
  *
  * A fenced block with the language "flashcards" holds the note's cards, studied
- * at /notes/flashcards#<slug>. The block and its "## Flashcards" heading are
- * left out of the note, which links to the deck at the end instead.
+ * in its area's deck at /notes/flashcards. The block and its "## Flashcards"
+ * heading are left out of the note.
  * Cards are separated by a blank line; each has a "Q:" line and an "A:" line
  * (the answer may continue on the next lines). Inline Markdown works in both.
  */
